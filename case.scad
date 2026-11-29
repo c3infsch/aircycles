@@ -49,6 +49,7 @@ handle_length = 180;
 handle_height = 65;
 handle_thickness = 18;
 handle_angle = 17;
+handle_fan_mount_extra_offset = 10;
 
 render_for_3d_printing = false;
 filter_side_joint_count = 2;
@@ -162,7 +163,7 @@ module draw_fan_side(fan_count, length, teeth_even=true, handle=false) {
         draw_outer_side(length=length, teeth_even=teeth_even);
 
         translate([0, fan_gap/2, 0]) for (i = [0:1:loop_count-1]) {
-            offset_by = fan_dia/2 + (fan_dia + fan_gap) * i;
+            offset_by = fan_dia/2 + (fan_dia + fan_gap) * i + (handle ? (i < loop_count/2 ? handle_fan_mount_extra_offset : -handle_fan_mount_extra_offset) : 0);
             if(handle==false || i != floor(loop_count / 2)) {
                 translate([overall_depth/2, offset_by, 0]) draw_fan_mount();
             }
